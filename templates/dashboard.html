@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian ALPR Dashboard</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#0f172a;color:#e2e8f0;padding:24px;}
+  h1{margin-bottom:4px;} .sub{color:#94a3b8;margin-bottom:20px;}
+  .stats{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap;}
+  .card{background:#1e293b;padding:18px 26px;border-radius:12px;}
+  .card .num{font-size:28px;font-weight:700;color:#38bdf8;}
+  .card.alert .num{color:#f87171;}
+  table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px;overflow:hidden;}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #334155;}
+  th{background:#334155;font-size:13px;text-transform:uppercase;letter-spacing:.5px;}
+  tr:hover{background:#273449;}
+  tr.over{background:#3b1d1d;}
+  tr.over:hover{background:#4a2424;}
+  .plate{font-family:monospace;font-weight:700;font-size:16px;color:#fbbf24;background:#0f172a;padding:4px 10px;border-radius:6px;display:inline-block;}
+  .conf{color:#4ade80;}
+  .speed{font-weight:700;color:#38bdf8;}
+  .speed.over{color:#f87171;}
+  .badge{font-size:11px;background:#f87171;color:#0f172a;padding:2px 8px;border-radius:10px;font-weight:700;margin-left:6px;}
+  img{height:48px;border-radius:6px;}
+  .empty{text-align:center;padding:40px;color:#64748b;}
+</style>
+</head>
+<body>
+  <h1>🚗 Indian ALPR Dashboard</h1>
+  <div class="sub">Automatic License Plate Recognition — detection log (speed limit: {{ limit }} km/h)</div>
+
+  <div class="stats">
+    <div class="card"><div class="num">{{ total }}</div><div>Total Detections</div></div>
+    <div class="card alert"><div class="num">{{ over_speed }}</div><div>Over-Speed Alerts</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Plate</th><th>State</th><th>Speed</th>
+        <th>Confidence</th><th>Time</th><th>Snapshot</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr class="{{ 'over' if r.over_speed else '' }}">
+        <td>{{ loop.index }}</td>
+        <td><span class="plate">{{ r.plate }}</span></td>
+        <td>{{ r.state or '—' }}</td>
+        <td>
+          {% if r.speed is not none %}
+            <span class="speed {{ 'over' if r.over_speed else '' }}">{{ '%.0f'|format(r.speed) }} km/h</span>
+            {% if r.over_speed %}<span class="badge">OVER</span>{% endif %}
+          {% else %}—{% endif %}
+        </td>
+        <td class="conf">{{ '%.2f'|format(r.conf or 0) }}</td>
+        <td>{{ r.time }}</td>
+        <td>{% if r.image %}<img src="/captures/{{ r.image }}">{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+      {% if not records %}
+      <tr><td colspan="7" class="empty">No detections yet. Run alpr_webcam.py</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</body>
+</html>

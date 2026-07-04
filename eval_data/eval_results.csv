@@ -1,0 +1,12 @@
+filename,truth,predicted,edit_distance,exact_match
+image11.jpg,MH14EH5819,MH14EH5819,0,True
+image1.jpg,MH20BY3665,KH20BY3665,1,False
+image4.jpg,RJ27TC0530,RI97TC0530,2,False
+image3.jpg,HR26DK0830,HR26DK083C,1,False
+image2.jpg,RJ27TC0530,RJ27TC0530,0,True
+image5.jpg,UK07BA7252,UK07BA7252,0,True
+image6.jpg,MH03BS7778,MH05BS7778,1,False
+image7.jpg,HR26CH3604,HR26CH3604,0,True
+image8.jpg,KL38F5008,SO08KL38F,8,False
+image9.jpg,KL53E964,KL53E964,0,True
+image10.jpg,TS09EB1458,EB1458T509,8,False
